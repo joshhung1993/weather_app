@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>🌤 天氣查詢小程式</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background-color: #f7f9fc;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #0078d7;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background-color: #005a9e; }
+    #result { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h2>🌤 台北天氣查詢</h2>
+  <button onclick="getWeather()">查詢氣溫</button>
+  <p id="result">請點上方按鈕顯示氣溫</p>
+
+  <script>
+    async function getWeather() {
+      const response = await fetch("/weather");
+      const data = await response.json();
+      document.getElementById("result").innerText =
+        `城市：${data.city}\n氣溫：${data.temp.join(", ")}°C`;
+    }
+  </script>
+</body>
+</html>
